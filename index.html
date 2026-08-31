@@ -1,384 +1,3279 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Humberto Jordán — Desarrollador de Software</title>
-<meta name="description" content="Portafolio de Humberto Jordán, desarrollador de software backend especializado en Java y Spring Boot.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#11141A;
-    --bg-panel:#1B212B;
-    --bg-panel-soft:#20262F;
-    --line:#2A323C;
-    --text:#ECE8E0;
-    --text-muted:#8B92A0;
-    --amber:#E0954D;
-    --amber-soft:rgba(224,149,77,0.14);
-    --teal:#4F8A82;
-    --teal-soft:rgba(79,138,130,0.14);
-    --font-display:'Space Grotesk', sans-serif;
-    --font-body:'IBM Plex Sans', sans-serif;
-    --font-mono:'IBM Plex Mono', monospace;
-  }
+    <meta charset="UTF-8">
 
-  *{margin:0;padding:0;box-sizing:border-box;}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  html{scroll-behavior:smooth;}
+    <meta name="description"
+          content="Portfolio de Humberto Jordán, desarrollador de software especializado en Backend Java, Spring Boot y APIs REST.">
 
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:var(--font-body);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
+    <meta name="author" content="Humberto Jordán">
 
-  a{color:inherit;text-decoration:none;}
-  a:focus-visible, button:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px;}
+    <meta name="theme-color" content="#0b0f14">
 
-  .section-inner{max-width:980px;margin:0 auto;padding:96px 32px;}
-  .section-eyebrow{
-    font-family:var(--font-mono);
-    font-size:0.8rem;
-    letter-spacing:0.06em;
-    color:var(--teal);
-    margin-bottom:14px;
-  }
-  .section-title{
-    font-family:var(--font-display);
-    font-weight:600;
-    font-size:2.1rem;
-    margin-bottom:36px;
-    letter-spacing:-0.01em;
-  }
+    <title>Humberto Jordán | Backend Developer</title>
 
-  /* ---------- NAV ---------- */
-  .nav{
-    position:sticky;top:0;z-index:50;
-    background:rgba(17,20,26,0.82);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{
-    max-width:980px;margin:0 auto;padding:18px 32px;
-    display:flex;justify-content:space-between;align-items:center;
-  }
-  .nav-logo{
-    font-family:var(--font-display);
-    font-weight:700;font-size:1.05rem;letter-spacing:0.02em;
-  }
-  .nav-logo-dot{color:var(--amber);}
-  .nav-links{display:flex;gap:28px;font-size:0.92rem;color:var(--text-muted);}
-  .nav-links a:hover{color:var(--text);}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  /* ---------- HERO ---------- */
-  .hero{padding:88px 32px 64px;border-bottom:1px solid var(--line);}
-  .hero-inner{
-    max-width:980px;margin:0 auto;
-    display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;
-  }
-  .eyebrow{
-    font-family:var(--font-mono);font-size:0.85rem;
-    letter-spacing:0.08em;color:var(--amber);margin-bottom:18px;
-  }
-  .hero-name{
-    font-family:var(--font-display);font-weight:700;
-    font-size:3.6rem;line-height:1.04;letter-spacing:-0.01em;
-    margin-bottom:24px;
-  }
-  .hero-bio{color:var(--text-muted);font-size:1.04rem;max-width:480px;margin-bottom:32px;}
-  .hero-links{display:flex;gap:14px;}
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+          rel="stylesheet">
 
-  .btn{
-    display:inline-block;padding:11px 22px;border-radius:3px;
-    font-size:0.92rem;font-weight:500;transition:transform 0.15s ease, background 0.15s ease;
-  }
-  .btn-primary{background:var(--amber);color:#191308;}
-  .btn-primary:hover{transform:translateY(-2px);}
-  .btn-ghost{border:1px solid var(--line);color:var(--text);}
-  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);}
+    <style>
 
-  .hero-blueprint svg{width:100%;height:auto;}
-  .bp-line{fill:none;stroke:var(--teal);stroke-width:2;}
-  .bp-room-available{fill:var(--amber-soft);stroke:var(--amber);stroke-width:2;}
-  .bp-dot{fill:var(--amber);}
-  .bp-label{
-    font-family:var(--font-mono);font-size:9px;letter-spacing:0.04em;
-    fill:var(--amber);
-  }
-  .bp-label-dim{fill:var(--text-muted);}
+        /* =========================================================
+           VARIABLES
+        ========================================================= */
 
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
-  .bp-dot{animation:pulse 2.4s ease-in-out infinite;}
+        :root {
 
-  /* ---------- ABOUT ---------- */
-  .about-grid{display:grid;grid-template-columns:140px 1fr;gap:40px;align-items:start;}
-  .about-photo{
-    width:140px;height:140px;border-radius:4px;object-fit:cover;
-    border:1px solid var(--line);
-    filter:grayscale(0.25) sepia(0.12) hue-rotate(140deg) saturate(0.9);
-  }
-  .spec-row{
-    display:flex;justify-content:space-between;gap:16px;
-    padding:14px 0;border-bottom:1px solid var(--line);
-    font-size:0.95rem;
-  }
-  .spec-row:last-child{border-bottom:none;}
-  .spec-row dt{font-family:var(--font-mono);color:var(--text-muted);font-size:0.82rem;letter-spacing:0.03em;}
-  .spec-row dd{color:var(--text);text-align:right;}
+            --bg: #080b10;
+            --bg-secondary: #0e131a;
+            --bg-card: #121820;
+            --bg-card-hover: #171f29;
 
-  /* ---------- STACK / DIRECTORY ---------- */
-  .stack{background:var(--bg-panel);border-bottom:1px solid var(--line);}
-  .directory{border:1px solid var(--line);border-radius:4px;overflow:hidden;}
-  .directory-row{
-    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
-    padding:20px 24px;border-bottom:1px solid var(--line);background:var(--bg-panel-soft);
-  }
-  .directory-row:last-child{border-bottom:none;}
-  .directory-level{font-family:var(--font-mono);font-size:0.88rem;color:var(--teal);}
-  .directory-items{color:var(--text);}
-  .directory-row-construction{
-    position:relative;
-    background:repeating-linear-gradient(135deg, var(--bg-panel-soft) 0px, var(--bg-panel-soft) 10px, rgba(224,149,77,0.06) 10px, rgba(224,149,77,0.06) 20px);
-  }
-  .directory-row-construction .directory-level{color:var(--amber);}
+            --border: #202a36;
+            --border-hover: #334255;
 
-  /* ---------- PROJECTS ---------- */
-  .project-card{
-    background:var(--bg-panel);border:1px solid var(--line);border-radius:6px;
-    padding:32px;margin-bottom:24px;
-  }
-  .project-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
-  .badge{
-    font-family:var(--font-mono);font-size:0.74rem;letter-spacing:0.04em;
-    padding:5px 11px;border-radius:30px;display:inline-flex;align-items:center;gap:6px;
-  }
-  .badge-amber{background:var(--amber-soft);color:var(--amber);}
-  .badge-status{background:var(--teal-soft);color:var(--teal);}
-  .badge-construction{background:var(--amber-soft);color:var(--amber);margin-bottom:14px;}
-  .dot{width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block;}
-  .project-title{font-family:var(--font-display);font-weight:600;font-size:1.5rem;margin-bottom:6px;}
-  .project-address{font-family:var(--font-mono);font-size:0.82rem;color:var(--text-muted);margin-bottom:18px;}
-  .project-desc{color:var(--text-muted);margin-bottom:14px;}
-  .project-note{font-size:0.86rem;color:var(--text-muted);font-style:italic;margin-bottom:18px;border-left:2px solid var(--line);padding-left:12px;}
-  .project-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;}
-  .project-tags span{
-    font-family:var(--font-mono);font-size:0.76rem;color:var(--text-muted);
-    border:1px solid var(--line);padding:4px 10px;border-radius:30px;
-  }
-  .project-link{color:var(--amber);font-weight:500;font-size:0.95rem;}
-  .project-link:hover{text-decoration:underline;}
+            --text: #f2f5f7;
+            --text-secondary: #a6b0bc;
+            --text-muted: #6f7b89;
 
-  .project-grid-secondary{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
-  .project-card-secondary .project-title{font-size:1.2rem;}
+            --primary: #65d6a2;
+            --primary-dark: #3fb982;
 
-  /* ---------- CONTACT ---------- */
-  .contact{background:var(--bg-panel);}
-  .contact-text{color:var(--text-muted);max-width:520px;margin-bottom:32px;}
-  .contact-links{display:flex;gap:14px;margin-bottom:48px;}
-  .footer-meta{font-family:var(--font-mono);font-size:0.78rem;color:var(--text-muted);}
+            --accent: #66a6ff;
+            --accent-soft: rgba(102, 166, 255, 0.10);
 
-  /* ---------- REVEAL ---------- */
-  .reveal{opacity:0;transform:translateY(18px);transition:opacity 0.6s ease, transform 0.6s ease;}
-  .reveal.in-view{opacity:1;transform:translateY(0);}
+            --success: #65d6a2;
 
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none !important;transition:none !important;}
-    .reveal{opacity:1;transform:none;}
-  }
+            --nav-bg: rgba(8, 11, 16, 0.82);
 
-  /* ---------- RESPONSIVE ---------- */
-  @media (max-width: 760px){
-    .hero-inner{grid-template-columns:1fr;}
-    .hero-blueprint{order:-1;max-width:320px;margin:0 auto;}
-    .hero-name{font-size:2.6rem;}
-    .about-grid{grid-template-columns:1fr;}
-    .about-photo{width:96px;height:96px;}
-    .project-grid-secondary{grid-template-columns:1fr;}
-    .nav-links{gap:16px;font-size:0.84rem;}
-    .section-inner{padding:64px 22px;}
-  }
-</style>
+            --shadow:
+                    0 20px 60px rgba(0, 0, 0, 0.28);
+
+            --radius: 18px;
+
+            --container: 1120px;
+
+            --font-main: "Inter", sans-serif;
+            --font-code: "JetBrains Mono", monospace;
+
+            --transition: 0.25s ease;
+        }
+
+
+        /* =========================================================
+           LIGHT MODE
+        ========================================================= */
+
+        body.light {
+
+            --bg: #f5f7fa;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f8fafc;
+
+            --border: #e2e8f0;
+            --border-hover: #cbd5e1;
+
+            --text: #101722;
+            --text-secondary: #526071;
+            --text-muted: #718096;
+
+            --primary: #16875b;
+            --primary-dark: #0f6d48;
+
+            --accent: #2563eb;
+            --accent-soft: rgba(37, 99, 235, 0.08);
+
+            --nav-bg: rgba(245, 247, 250, 0.85);
+
+            --shadow:
+                    0 20px 50px rgba(15, 23, 42, 0.08);
+        }
+
+
+        /* =========================================================
+           RESET
+        ========================================================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            background: var(--bg);
+
+            color: var(--text);
+
+            font-family: var(--font-main);
+
+            line-height: 1.6;
+
+            transition:
+                    background var(--transition),
+                    color var(--transition);
+
+            -webkit-font-smoothing: antialiased;
+        }
+
+
+        body::selection {
+            background: var(--primary);
+            color: #06100b;
+        }
+
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+
+        button {
+            font-family: inherit;
+        }
+
+
+        .container {
+
+            width: min(
+                    calc(100% - 40px),
+                    var(--container)
+            );
+
+            margin: 0 auto;
+        }
+
+
+        /* =========================================================
+           NAVIGATION
+        ========================================================= */
+
+        .navbar {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+            right: 0;
+
+            z-index: 100;
+
+            background: var(--nav-bg);
+
+            backdrop-filter: blur(16px);
+
+            border-bottom:
+                    1px solid var(--border);
+        }
+
+
+        .navbar-container {
+
+            height: 72px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .logo {
+
+            font-family: var(--font-code);
+
+            font-size: 1.05rem;
+
+            font-weight: 600;
+
+            letter-spacing: -0.04em;
+        }
+
+
+        .logo span {
+            color: var(--primary);
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+
+            color: var(--text-secondary);
+
+            font-size: 0.9rem;
+        }
+
+
+        .nav-links a {
+
+            transition:
+                    color var(--transition);
+        }
+
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+
+        .theme-button {
+
+            width: 38px;
+            height: 38px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border:
+                    1px solid var(--border);
+
+            border-radius: 10px;
+
+            background: var(--bg-card);
+
+            color: var(--text);
+
+            cursor: pointer;
+
+            font-size: 1rem;
+
+            transition:
+                    transform var(--transition),
+                    border-color var(--transition),
+                    background var(--transition);
+        }
+
+
+        .theme-button:hover {
+
+            transform: translateY(-2px);
+
+            border-color:
+                    var(--border-hover);
+        }
+
+
+        /* =========================================================
+           HERO
+        ========================================================= */
+
+        .hero {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            padding:
+                    120px 0
+                    80px;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .hero::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 500px;
+            height: 500px;
+
+            top: 80px;
+            right: -150px;
+
+            background:
+                    radial-gradient(
+                            circle,
+                            rgba(101, 214, 162, 0.08),
+                            transparent 70%
+                    );
+
+            pointer-events: none;
+        }
+
+
+        .hero-content {
+
+            display: grid;
+
+            grid-template-columns:
+                    1.15fr
+                    0.85fr;
+
+            gap: 80px;
+
+            align-items: center;
+        }
+
+
+        .eyebrow {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-family: var(--font-code);
+
+            font-size: 0.78rem;
+
+            color: var(--primary);
+
+            margin-bottom: 22px;
+        }
+
+
+        .status-dot {
+
+            width: 8px;
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: var(--success);
+
+            box-shadow:
+                    0 0 0 5px
+                    rgba(101, 214, 162, 0.08);
+        }
+
+
+        .hero h1 {
+
+            font-size:
+                    clamp(
+                            3.2rem,
+                            7vw,
+                            5.7rem
+                    );
+
+            line-height: 0.98;
+
+            letter-spacing: -0.065em;
+
+            margin-bottom: 28px;
+
+            font-weight: 800;
+        }
+
+
+        .hero h1 .highlight {
+            color: var(--primary);
+        }
+
+
+        .hero-subtitle {
+
+            font-size:
+                    clamp(
+                            1.15rem,
+                            2vw,
+                            1.45rem
+                    );
+
+            color: var(--text-secondary);
+
+            max-width: 680px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .hero-description {
+
+            color: var(--text-muted);
+
+            max-width: 640px;
+
+            font-size: 1rem;
+
+            margin-bottom: 34px;
+        }
+
+
+        .hero-actions {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+        }
+
+
+        .button {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            min-height: 48px;
+
+            padding:
+                    0 20px;
+
+            border-radius: 10px;
+
+            font-size: 0.9rem;
+
+            font-weight: 600;
+
+            transition:
+                    transform var(--transition),
+                    background var(--transition),
+                    border-color var(--transition);
+        }
+
+
+        .button-primary {
+
+            background: var(--primary);
+
+            color: #06100b;
+        }
+
+
+        .button-primary:hover {
+
+            transform: translateY(-3px);
+
+            background: var(--primary-dark);
+
+            color: white;
+        }
+
+
+        .button-secondary {
+
+            border:
+                    1px solid var(--border);
+
+            background: var(--bg-card);
+
+            color: var(--text);
+        }
+
+
+        .button-secondary:hover {
+
+            transform: translateY(-3px);
+
+            border-color:
+                    var(--border-hover);
+        }
+
+
+        /* =========================================================
+           BACKEND TERMINAL
+        ========================================================= */
+
+        .terminal {
+
+            background: var(--bg-card);
+
+            border:
+                    1px solid var(--border);
+
+            border-radius: var(--radius);
+
+            overflow: hidden;
+
+            box-shadow: var(--shadow);
+
+            transform:
+                    perspective(1000px)
+                    rotateY(-4deg);
+
+            transition:
+                    transform 0.5s ease,
+                    border-color var(--transition);
+        }
+
+
+        .terminal:hover {
+
+            transform:
+                    perspective(1000px)
+                    rotateY(0deg)
+                    translateY(-5px);
+
+            border-color:
+                    var(--border-hover);
+        }
+
+
+        .terminal-header {
+
+            height: 44px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding: 0 15px;
+
+            background: var(--bg-secondary);
+
+            border-bottom:
+                    1px solid var(--border);
+        }
+
+
+        .terminal-dot {
+
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: var(--text-muted);
+        }
+
+
+        .terminal-title {
+
+            margin-left: 8px;
+
+            font-family: var(--font-code);
+
+            font-size: 0.68rem;
+
+            color: var(--text-muted);
+        }
+
+
+        .terminal-body {
+
+            padding: 28px;
+
+            font-family: var(--font-code);
+
+            font-size: 0.8rem;
+
+            line-height: 2;
+        }
+
+
+        .code-comment {
+            color: var(--text-muted);
+        }
+
+
+        .code-keyword {
+            color: #c792ea;
+        }
+
+
+        .code-class {
+            color: #82aaff;
+        }
+
+
+        .code-string {
+            color: #c3e88d;
+        }
+
+
+        .code-method {
+            color: #82aaff;
+        }
+
+
+        .code-value {
+            color: #f78c6c;
+        }
+
+
+        .architecture {
+
+            margin-top: 24px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 8px;
+        }
+
+
+        .architecture-item {
+
+            padding:
+                    9px 12px;
+
+            border:
+                    1px solid var(--border);
+
+            border-radius: 8px;
+
+            background:
+                    var(--accent-soft);
+
+            font-size: 0.7rem;
+
+            color: var(--text-secondary);
+
+            text-align: center;
+        }
+
+
+        .architecture-arrow {
+
+            text-align: center;
+
+            color: var(--primary);
+
+            font-size: 0.8rem;
+        }
+
+
+        /* =========================================================
+           SECTIONS
+        ========================================================= */
+
+        section {
+
+            scroll-margin-top: 80px;
+        }
+
+
+        .section {
+
+            padding:
+                    110px 0;
+        }
+
+
+        .section-header {
+
+            margin-bottom: 50px;
+        }
+
+
+        .section-label {
+
+            font-family: var(--font-code);
+
+            color: var(--primary);
+
+            font-size: 0.75rem;
+
+            margin-bottom: 12px;
+        }
+
+
+        .section-title {
+
+            font-size:
+                    clamp(
+                            2rem,
+                            4vw,
+                            3rem
+                    );
+
+            letter-spacing: -0.045em;
+
+            margin-bottom: 14px;
+        }
+
+
+        .section-description {
+
+            color: var(--text-secondary);
+
+            max-width: 650px;
+        }
+
+
+        /* =========================================================
+           ABOUT
+        ========================================================= */
+
+        .about-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                    1.2fr
+                    0.8fr;
+
+            gap: 70px;
+
+            align-items: start;
+        }
+
+
+        .about-text {
+
+            color: var(--text-secondary);
+
+            font-size: 1.03rem;
+        }
+
+
+        .about-text p {
+
+            margin-bottom: 20px;
+        }
+
+
+        .about-text strong {
+
+            color: var(--text);
+        }
+
+
+        .about-facts {
+
+            display: grid;
+
+            gap: 12px;
+        }
+
+
+        .fact {
+
+            padding:
+                    18px 20px;
+
+            background: var(--bg-card);
+
+            border:
+                    1px solid var(--border);
+
+            border-radius: 12px;
+        }
+
+
+        .fact-label {
+
+            display: block;
+
+            font-family: var(--font-code);
+
+            font-size: 0.68rem;
+
+            color: var(--text-muted);
+
+            margin-bottom: 5px;
+        }
+
+
+        .fact-value {
+
+            color: var(--text);
+
+            font-weight: 600;
+
+            font-size: 0.9rem;
+        }
+
+
+        /* =========================================================
+           STACK
+        ========================================================= */
+
+        .stack-section {
+
+            background:
+                    var(--bg-secondary);
+
+            border-top:
+                    1px solid var(--border);
+
+            border-bottom:
+                    1px solid var(--border);
+        }
+
+
+        .stack-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                    repeat(
+                            4,
+                            1fr
+                    );
+
+            gap: 16px;
+        }
+
+
+        .stack-card {
+
+            padding:
+                    24px;
+
+            background:
+                    var(--bg-card);
+
+            border:
+                    1px solid var(--border);
+
+            border-radius: 14px;
+
+            transition:
+                    transform var(--transition),
+                    border-color var(--transition);
+        }
+
+
+        .stack-card:hover {
+
+            transform:
+                    translateY(-4px);
+
+            border-color:
+                    var(--border-hover);
+        }
+
+
+        .stack-icon {
+
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 10px;
+
+            background:
+                    var(--accent-soft);
+
+            color: var(--accent);
+
+            font-family: var(--font-code);
+
+            font-size: 0.7rem;
+
+            margin-bottom: 18px;
+        }
+
+
+        .stack-card h3 {
+
+            font-size: 0.95rem;
+
+            margin-bottom: 8px;
+        }
+
+
+        .stack-card p {
+
+            font-size: 0.8rem;
+
+            color: var(--text-muted);
+        }
+
+
+        .technology-list {
+
+            margin-top: 40px;
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+        }
+
+
+        .technology {
+
+            font-family: var(--font-code);
+
+            font-size: 0.7rem;
+
+            padding:
+                    7px 11px;
+
+            border:
+                    1px solid var(--border);
+
+            border-radius: 7px;
+
+            color: var(--text-secondary);
+
+            background:
+                    var(--bg-card);
+        }
+
+
+        /* =========================================================
+           FEATURED PROJECT
+        ========================================================= */
+
+        .featured-project {
+
+            display: grid;
+
+            grid-template-columns:
+                    1fr
+                    0.8fr;
+
+            gap: 50px;
+
+            padding:
+                    42px;
+
+            background:
+                    linear-gradient(
+                            135deg,
+                            var(--bg-card),
+                            var(--bg-secondary)
+                    );
+
+            border:
+                    1px solid var(--border);
+
+            border-radius:
+                    var(--radius);
+
+            box-shadow: var(--shadow);
+        }
+
+
+        .project-number {
+
+            font-family: var(--font-code);
+
+            font-size: 0.7rem;
+
+            color: var(--primary);
+
+            margin-bottom: 18px;
+        }
+
+
+        .project-title {
+
+            font-size:
+                    clamp(
+                            2rem,
+                            4vw,
+                            3rem
+                    );
+
+            letter-spacing:
+                    -0.05em;
+
+            margin-bottom: 16px;
+        }
+
+
+        .project-description {
+
+            color: var(--text-secondary);
+
+            margin-bottom: 25px;
+        }
+
+
+        .project-features {
+
+            display: grid;
+
+            gap: 10px;
+
+            margin-bottom: 28px;
+        }
+
+
+        .project-feature {
+
+            display: flex;
+
+            gap: 10px;
+
+            color: var(--text-secondary);
+
+            font-size: 0.85rem;
+        }
+
+
+        .project-feature::before {
+
+            content: "✓";
+
+            color: var(--primary);
+
+            font-weight: 700;
+        }
+
+
+        .project-tags {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 7px;
+
+            margin-bottom: 28px;
+        }
+
+
+        .project-tag {
+
+            font-family: var(--font-code);
+
+            font-size: 0.68rem;
+
+            padding:
+                    6px 9px;
+
+            border:
+                    1px solid var(--border);
+
+            border-radius: 6px;
+
+            color: var(--text-muted);
+        }
+
+
+        .project-actions {
+
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+        }
+
+
+        /* =========================================================
+           PROJECT VISUAL
+        ========================================================= */
+
+        .project-visual {
+
+            min-height: 350px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 30px;
+        }
+
+
+        .api-card {
+
+            width: 100%;
+
+            max-width: 390px;
+
+            background:
+                    var(--bg);
+
+            border:
+                    1px solid var(--border);
+
+            border-radius: 14px;
+
+            padding: 20px;
+
+            box-shadow:
+                    0 20px 50px
+                    rgba(0,0,0,0.2);
+        }
+
+
+        .api-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding-bottom: 15px;
+
+            margin-bottom: 15px;
+
+            border-bottom:
+                    1px solid var(--border);
+        }
+
+
+        .api-method {
+
+            font-family: var(--font-code);
+
+            font-size: 0.68rem;
+
+            color: var(--primary);
+        }
+
+
+        .api-status {
+
+            font-family: var(--font-code);
+
+            font-size: 0.62rem;
+
+            color: var(--success);
+        }
+
+
+        .api-url {
+
+            font-family: var(--font-code);
+
+            font-size: 0.67rem;
+
+            color: var(--text-secondary);
+
+            margin-bottom: 18px;
+        }
+
+
+        .api-row {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            padding:
+                    9px 0;
+
+            border-bottom:
+                    1px solid
+                    var(--border);
+
+            font-family: var(--font-code);
+
+            font-size: 0.65rem;
+        }
+
+
+        .api-row:last-child {
+            border-bottom: none;
+        }
+
+
+        .api-key {
+            color: var(--accent);
+        }
+
+
+        .api-value {
+            color: var(--text-secondary);
+        }
+
+
+        /* =========================================================
+           OTHER PROJECTS
+        ========================================================= */
+
+        .projects-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                    repeat(
+                            3,
+                            1fr
+                    );
+
+            gap: 18px;
+        }
+
+
+        .project-small {
+
+            display: flex;
+
+            flex-direction: column;
+
+            min-height: 310px;
+
+            padding:
+                    26px;
+
+            background:
+                    var(--bg-card);
+
+            border:
+                    1px solid var(--border);
+
+            border-radius: 14px;
+
+            transition:
+                    transform var(--transition),
+                    border-color var(--transition);
+        }
+
+
+        .project-small:hover {
+
+            transform:
+                    translateY(-5px);
+
+            border-color:
+                    var(--border-hover);
+        }
+
+
+        .small-top {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 22px;
+        }
+
+
+        .small-icon {
+
+            font-family: var(--font-code);
+
+            color: var(--primary);
+
+            font-size: 0.75rem;
+        }
+
+
+        .small-type {
+
+            font-family: var(--font-code);
+
+            font-size: 0.62rem;
+
+            color: var(--text-muted);
+        }
+
+
+        .project-small h3 {
+
+            font-size: 1.2rem;
+
+            margin-bottom: 10px;
+
+            letter-spacing: -0.025em;
+        }
+
+
+        .project-small p {
+
+            color: var(--text-secondary);
+
+            font-size: 0.83rem;
+
+            margin-bottom: 20px;
+        }
+
+
+        .small-tags {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 6px;
+
+            margin-top: auto;
+
+            margin-bottom: 20px;
+        }
+
+
+        .small-tag {
+
+            font-family: var(--font-code);
+
+            font-size: 0.62rem;
+
+            padding:
+                    5px 7px;
+
+            border:
+                    1px solid var(--border);
+
+            border-radius: 5px;
+
+            color: var(--text-muted);
+        }
+
+
+        .small-link {
+
+            font-size: 0.8rem;
+
+            color: var(--primary);
+
+            font-weight: 600;
+        }
+
+
+        .small-link:hover {
+            text-decoration: underline;
+        }
+
+
+        /* =========================================================
+           EXPERIENCE
+        ========================================================= */
+
+        .experience {
+
+            display: grid;
+
+            grid-template-columns:
+                    0.7fr
+                    1.3fr;
+
+            gap: 80px;
+        }
+
+
+        .experience-intro {
+
+            color: var(--text-secondary);
+        }
+
+
+        .timeline {
+
+            position: relative;
+
+            padding-left: 30px;
+
+            border-left:
+                    1px solid
+                    var(--border);
+        }
+
+
+        .timeline-item {
+
+            position: relative;
+
+            padding-bottom: 42px;
+        }
+
+
+        .timeline-item:last-child {
+
+            padding-bottom: 0;
+        }
+
+
+        .timeline-item::before {
+
+            content: "";
+
+            position: absolute;
+
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+
+            background: var(--primary);
+
+            left: -35px;
+
+            top: 7px;
+
+            box-shadow:
+                    0 0 0 5px
+                    var(--bg);
+        }
+
+
+        .timeline-date {
+
+            font-family: var(--font-code);
+
+            color: var(--primary);
+
+            font-size: 0.68rem;
+
+            margin-bottom: 8px;
+        }
+
+
+        .timeline-title {
+
+            font-size: 1.05rem;
+
+            margin-bottom: 7px;
+        }
+
+
+        .timeline-text {
+
+            color: var(--text-secondary);
+
+            font-size: 0.85rem;
+
+            max-width: 600px;
+        }
+
+
+        /* =========================================================
+           CONTACT
+        ========================================================= */
+
+        .contact-section {
+
+            background:
+                    var(--bg-secondary);
+
+            border-top:
+                    1px solid var(--border);
+        }
+
+
+        .contact-box {
+
+            text-align: center;
+
+            max-width: 750px;
+
+            margin: 0 auto;
+        }
+
+
+        .contact-box .section-title {
+
+            font-size:
+                    clamp(
+                            2.5rem,
+                            6vw,
+                            4.2rem
+                    );
+        }
+
+
+        .contact-box p {
+
+            color: var(--text-secondary);
+
+            margin:
+                    0 auto
+                    30px;
+
+            max-width: 570px;
+        }
+
+
+        .contact-actions {
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+        }
+
+
+        /* =========================================================
+           FOOTER
+        ========================================================= */
+
+        footer {
+
+            padding:
+                    30px 0;
+
+            border-top:
+                    1px solid
+                    var(--border);
+        }
+
+
+        .footer-container {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 20px;
+
+            color: var(--text-muted);
+
+            font-family: var(--font-code);
+
+            font-size: 0.65rem;
+        }
+
+
+        .footer-links {
+
+            display: flex;
+
+            gap: 18px;
+        }
+
+
+        .footer-links a:hover {
+
+            color: var(--text);
+        }
+
+
+        /* =========================================================
+           SCROLL ANIMATION
+        ========================================================= */
+
+        .reveal {
+
+            opacity: 0;
+
+            transform:
+                    translateY(25px);
+
+            transition:
+                    opacity 0.7s ease,
+                    transform 0.7s ease;
+        }
+
+
+        .reveal.visible {
+
+            opacity: 1;
+
+            transform:
+                    translateY(0);
+        }
+
+
+        /* =========================================================
+           RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 900px) {
+
+            .hero-content,
+            .about-grid,
+            .featured-project,
+            .experience {
+
+                grid-template-columns:
+                        1fr;
+
+            }
+
+
+            .hero-content {
+
+                gap: 45px;
+            }
+
+
+            .terminal {
+
+                max-width: 600px;
+
+                margin: 0 auto;
+            }
+
+
+            .stack-grid {
+
+                grid-template-columns:
+                        repeat(
+                                2,
+                                1fr
+                        );
+            }
+
+
+            .projects-grid {
+
+                grid-template-columns:
+                        1fr;
+
+            }
+
+
+            .project-small {
+
+                min-height: 250px;
+            }
+
+
+            .project-visual {
+
+                min-height: 300px;
+            }
+        }
+
+
+        @media (max-width: 650px) {
+
+            .container {
+
+                width:
+                        min(
+                                calc(100% - 28px),
+                                var(--container)
+                        );
+            }
+
+
+            .navbar-container {
+
+                height: 64px;
+            }
+
+
+            .nav-links {
+
+                display: none;
+            }
+
+
+            .hero {
+
+                padding-top: 110px;
+            }
+
+
+            .hero h1 {
+
+                font-size:
+                        clamp(
+                                3rem,
+                                15vw,
+                                4.5rem
+                        );
+            }
+
+
+            .hero-actions {
+
+                flex-direction: column;
+
+                align-items: stretch;
+            }
+
+
+            .button {
+
+                width: 100%;
+            }
+
+
+            .section {
+
+                padding:
+                        80px 0;
+            }
+
+
+            .stack-grid {
+
+                grid-template-columns:
+                        1fr;
+            }
+
+
+            .featured-project {
+
+                padding: 25px;
+
+                gap: 20px;
+            }
+
+
+            .project-visual {
+
+                padding: 10px;
+
+                min-height: 260px;
+            }
+
+
+            .terminal-body {
+
+                padding: 20px;
+
+                font-size: 0.68rem;
+            }
+
+
+            .footer-container {
+
+                flex-direction: column;
+
+                text-align: center;
+            }
+        }
+
+
+        /* =========================================================
+           ACCESSIBILITY
+        ========================================================= */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+
+                scroll-behavior: auto !important;
+
+                animation-duration:
+                        0.01ms !important;
+
+                animation-iteration-count:
+                        1 !important;
+
+                transition-duration:
+                        0.01ms !important;
+            }
+
+
+            .reveal {
+
+                opacity: 1;
+
+                transform: none;
+            }
+        }
+
+    </style>
 </head>
+
+
 <body>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="#top" class="nav-logo">HJ<span class="nav-logo-dot">.</span></a>
-    <div class="nav-links">
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#stack">Stack</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#contacto">Contacto</a>
+
+<!-- =============================================================
+     NAVIGATION
+============================================================= -->
+
+<nav class="navbar">
+
+    <div class="container navbar-container">
+
+        <a href="#inicio" class="logo">
+            HJ<span>.</span>
+        </a>
+
+
+        <div class="nav-links">
+
+            <a href="#sobre-mi">
+                Sobre mí
+            </a>
+
+            <a href="#stack">
+                Stack
+            </a>
+
+            <a href="#proyectos">
+                Proyectos
+            </a>
+
+            <a href="#experiencia">
+                Experiencia
+            </a>
+
+            <a href="#contacto">
+                Contacto
+            </a>
+
+        </div>
+
+
+        <button
+                class="theme-button"
+                id="themeButton"
+                aria-label="Cambiar tema"
+                title="Cambiar tema">
+
+            🌙
+
+        </button>
+
     </div>
-  </div>
+
 </nav>
 
-<header class="hero" id="top">
-  <div class="hero-inner">
-    <div class="hero-text">
-      <p class="eyebrow">Desarrollador de software</p>
-      <h1 class="hero-name">Humberto<br>Jordán</h1>
-      <p class="hero-bio">Desarrollador de Software especializado en backend con Java y Spring Boot. Diseño aplicaciones web, APIs REST y sistemas de gestión orientados a resolver problemas reales. Actualmente ampliando conocimientos en Python y tecnologías modernas para el desarrollo de servicios escalables.</p>
-      <div class="hero-links">
-        <a href="https://github.com/HumbertoJordan" target="_blank" rel="noopener" class="btn btn-primary">GitHub</a>
-        <a href="https://www.linkedin.com/in/humberto-jordan-4b2371296/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
-      </div>
+
+
+<!-- =============================================================
+     HERO
+============================================================= -->
+
+<header class="hero" id="inicio">
+
+    <div class="container hero-content">
+
+
+        <div>
+
+            <div class="eyebrow">
+
+                <span class="status-dot"></span>
+
+                DISPONIBLE PARA OPORTUNIDADES
+
+            </div>
+
+
+            <h1>
+
+                Humberto
+                <span class="highlight">
+                    Jordán.
+                </span>
+
+            </h1>
+
+
+            <p class="hero-subtitle">
+
+                Desarrollador de Software
+                especializado en Backend.
+
+            </p>
+
+
+            <p class="hero-description">
+
+                Desarrollo aplicaciones y APIs REST con
+                Java y Spring Boot, combinando cinco años
+                de experiencia programando con una sólida
+                experiencia previa en infraestructura,
+                redes y soporte tecnológico.
+
+            </p>
+
+
+            <div class="hero-actions">
+
+                <a
+                        href="#proyectos"
+                        class="button button-primary">
+
+                    Ver mis proyectos
+                    →
+                </a>
+
+
+                <a
+                        href="mailto:jordanhmza@gmail.com"
+                        class="button button-secondary">
+
+                    Contactarme
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TERMINAL -->
+
+        <div class="terminal">
+
+            <div class="terminal-header">
+
+                <span class="terminal-dot"></span>
+                <span class="terminal-dot"></span>
+                <span class="terminal-dot"></span>
+
+                <span class="terminal-title">
+                    backend-architecture.java
+                </span>
+
+            </div>
+
+
+            <div class="terminal-body">
+
+                <div class="code-comment">
+                    // Backend architecture
+                </div>
+
+                <br>
+
+                <div>
+                    <span class="code-keyword">
+                        @RestController
+                    </span>
+                </div>
+
+
+                <div>
+                    <span class="code-keyword">
+                        public class
+                    </span>
+
+                    <span class="code-class">
+                        Application
+                    </span>
+                </div>
+
+
+                <div>
+                    {
+                </div>
+
+
+                <div>
+                    &nbsp;&nbsp;
+
+                    <span class="code-keyword">
+                        @GetMapping
+                    </span>
+
+                    (<span class="code-string">
+                    "/api/projects"
+                </span>)
+                </div>
+
+
+                <div>
+                    &nbsp;&nbsp;
+
+                    <span class="code-keyword">
+                        public
+                    </span>
+
+                    List&lt;Project&gt;
+
+                    <span class="code-method">
+                        getProjects
+                    </span>()
+                </div>
+
+
+                <div>
+                    &nbsp;&nbsp;{
+                </div>
+
+
+                <div>
+                    &nbsp;&nbsp;&nbsp;&nbsp;
+
+                    <span class="code-keyword">
+                        return
+                    </span>
+
+                    projects;
+                </div>
+
+
+                <div>
+                    &nbsp;&nbsp;}
+                </div>
+
+
+                <div>
+                    }
+                </div>
+
+
+                <div class="architecture">
+
+                    <div class="architecture-item">
+                        REST Controller
+                    </div>
+
+                    <div class="architecture-arrow">
+                        ↓
+                    </div>
+
+                    <div class="architecture-item">
+                        Service
+                    </div>
+
+                    <div class="architecture-arrow">
+                        ↓
+                    </div>
+
+                    <div class="architecture-item">
+                        Repository / JPA
+                    </div>
+
+                    <div class="architecture-arrow">
+                        ↓
+                    </div>
+
+                    <div class="architecture-item">
+                        MySQL
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
-    <div class="hero-blueprint">
-      <svg id="blueprint" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plano de planta estilizado">
-        <rect class="bp-line" x="20" y="20" width="360" height="280" />
-        <line class="bp-line" x1="190" y1="20" x2="190" y2="300" />
-        <line class="bp-line" x1="190" y1="160" x2="380" y2="160" />
-        <line class="bp-line" x1="20" y1="220" x2="190" y2="220" />
-        <rect class="bp-room-available" x="195" y="165" width="180" height="130" />
-        <circle class="bp-dot" cx="355" cy="180" r="5" />
-        <text class="bp-label" x="205" y="284">DISPONIBLE</text>
-        <text class="bp-label bp-label-dim" x="30" y="40">UNIDAD A</text>
-        <text class="bp-label bp-label-dim" x="30" y="240">UNIDAD B</text>
-        <text class="bp-label bp-label-dim" x="200" y="40">UNIDAD C</text>
-      </svg>
-    </div>
-  </div>
+
 </header>
 
-<section class="about reveal" id="sobre-mi">
-  <div class="section-inner">
-    <p class="section-eyebrow">// sobre mí</p>
-    <div class="about-grid">
-      <img class="about-photo" src="https://avatars.githubusercontent.com/u/207392783?v=4" alt="Foto de Humberto Jordán" loading="lazy">
-      <dl class="about-specs">
-    <div class="spec-row"><dt>Ubicación</dt><dd>Mendoza, Argentina</dd></div>
-    <div class="spec-row"><dt>Foco</dt><dd>Backend · Java / Spring Boot</dd></div>
-    <div class="spec-row"><dt>Tecnologías</dt><dd>Java · Spring Boot · SQL · Git</dd></div>
-    <div class="spec-row"><dt>Email</dt><dd>jordanhmza@gmail.com</dd></div>
-    <div class="spec-row"><dt>Teléfono</dt><dd>+54 261 575-4579</dd></div>
-    <div class="spec-row"><dt>Disponibilidad</dt><dd>Full-time</dd></div>
-</dl>
+
+
+<!-- =============================================================
+     SOBRE MI
+============================================================= -->
+
+<section
+        class="section reveal"
+        id="sobre-mi">
+
+    <div class="container">
+
+        <div class="section-header">
+
+            <div class="section-label">
+                01 / SOBRE MÍ
+            </div>
+
+            <h2 class="section-title">
+                Desarrollo con una visión práctica.
+            </h2>
+
+        </div>
+
+
+        <div class="about-grid">
+
+
+            <div class="about-text">
+
+                <p>
+
+                    Soy <strong>desarrollador de software</strong>
+                    con cinco años de experiencia programando,
+                    enfocado principalmente en el desarrollo
+                    Backend con Java y Spring Boot.
+
+                </p>
+
+
+                <p>
+
+                    Me interesa construir sistemas que resuelvan
+                    problemas reales: APIs REST, aplicaciones
+                    web, sistemas de gestión y servicios
+                    conectados a bases de datos.
+
+                </p>
+
+
+                <p>
+
+                    Antes de enfocarme en desarrollo de software,
+                    trabajé durante años en
+                    <strong>infraestructura, redes, soporte
+                    técnico y mantenimiento de sistemas</strong>.
+                    Esa experiencia me permite comprender no solo
+                    el código, sino también el entorno donde
+                    finalmente tiene que funcionar.
+
+                </p>
+
+
+                <p>
+
+                    Actualmente busco oportunidades como
+                    desarrollador Backend, tanto
+                    <strong>remotas como presenciales</strong>.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="about-facts">
+
+
+                <div class="fact">
+
+                    <span class="fact-label">
+                        UBICACIÓN
+                    </span>
+
+                    <span class="fact-value">
+                        Mendoza, Argentina
+                    </span>
+
+                </div>
+
+
+                <div class="fact">
+
+                    <span class="fact-label">
+                        EXPERIENCIA PROGRAMANDO
+                    </span>
+
+                    <span class="fact-value">
+                        5 años
+                    </span>
+
+                </div>
+
+
+                <div class="fact">
+
+                    <span class="fact-label">
+                        ESPECIALIZACIÓN
+                    </span>
+
+                    <span class="fact-value">
+                        Backend · Java · Spring Boot
+                    </span>
+
+                </div>
+
+
+                <div class="fact">
+
+                    <span class="fact-label">
+                        MODALIDAD
+                    </span>
+
+                    <span class="fact-value">
+                        Remoto · Presencial
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
     </div>
-  </div>
+
 </section>
 
-<section class="stack reveal" id="stack">
-  <div class="section-inner">
-    <p class="section-eyebrow">// stack</p>
-    <h2 class="section-title">Directorio</h2>
-    <div class="directory">
-      <div class="directory-row">
-        <span class="directory-level">Nivel 01 — Backend</span>
-        <span class="directory-items">Java · Spring Boot · Spring Security · SQL</span>
-      </div>
-      <div class="directory-row">
-        <span class="directory-level">Nivel 01 — Frontend</span>
-        <span class="directory-items">JavaScript · Thymeleaf · HTML / CSS</span>
-      </div>
-      <div class="directory-row directory-row-construction">
-        <span class="directory-level">En obra</span>
-        <span class="directory-items">Python · FastAPI · SQLAlchemy</span>
-      </div>
+
+
+<!-- =============================================================
+     STACK
+============================================================= -->
+
+<section
+        class="section stack-section reveal"
+        id="stack">
+
+    <div class="container">
+
+
+        <div class="section-header">
+
+            <div class="section-label">
+                02 / TECNOLOGÍAS
+            </div>
+
+            <h2 class="section-title">
+                Mi stack.
+            </h2>
+
+            <p class="section-description">
+
+                Tecnologías que utilizo para desarrollar
+                aplicaciones y servicios.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="stack-grid">
+
+
+            <div class="stack-card">
+
+                <div class="stack-icon">
+                    JAVA
+                </div>
+
+                <h3>
+                    Backend
+                </h3>
+
+                <p>
+                    Desarrollo de APIs y aplicaciones
+                    con arquitectura por capas.
+                </p>
+
+            </div>
+
+
+            <div class="stack-card">
+
+                <div class="stack-icon">
+                    API
+                </div>
+
+                <h3>
+                    Spring Boot
+                </h3>
+
+                <p>
+                    REST APIs, seguridad, servicios,
+                    validaciones y manejo de excepciones.
+                </p>
+
+            </div>
+
+
+            <div class="stack-card">
+
+                <div class="stack-icon">
+                    SQL
+                </div>
+
+                <h3>
+                    Datos
+                </h3>
+
+                <p>
+                    MySQL, SQL, JPA y Hibernate para
+                    persistencia de información.
+                </p>
+
+            </div>
+
+
+            <div class="stack-card">
+
+                <div class="stack-icon">
+                    GIT
+                </div>
+
+                <h3>
+                    Herramientas
+                </h3>
+
+                <p>
+                    Git, GitHub, Maven, Postman y
+                    herramientas de desarrollo.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="technology-list">
+
+            <span class="technology">Java</span>
+
+            <span class="technology">Spring Boot</span>
+
+            <span class="technology">Spring Security</span>
+
+            <span class="technology">Spring Data JPA</span>
+
+            <span class="technology">Hibernate</span>
+
+            <span class="technology">REST API</span>
+
+            <span class="technology">JWT</span>
+
+            <span class="technology">MySQL</span>
+
+            <span class="technology">SQL</span>
+
+            <span class="technology">JavaScript</span>
+
+            <span class="technology">HTML</span>
+
+            <span class="technology">CSS</span>
+
+            <span class="technology">Thymeleaf</span>
+
+            <span class="technology">PHP</span>
+
+            <span class="technology">Git</span>
+
+            <span class="technology">GitHub</span>
+
+            <span class="technology">Maven</span>
+
+            <span class="technology">Postman</span>
+
+            <span class="technology">
+                Python · aprendiendo
+            </span>
+
+        </div>
+
     </div>
-  </div>
+
 </section>
 
-<section class="projects reveal" id="proyectos">
-  <div class="section-inner">
-    <p class="section-eyebrow">// proyectos</p>
-    <h2 class="section-title">Lo que construí</h2>
 
-    <article class="project-card project-card-main">
-      <div class="project-top">
-        <span class="badge badge-amber">Proyecto principal</span>
-        <span class="badge badge-status"><span class="dot"></span>Disponible</span>
-      </div>
-      <h3 class="project-title">Sistema de Alquileres</h3>
-      <p class="project-address">github.com/HumbertoJordan/alquileres</p>
-      <p class="project-desc">
-Sistema completo de gestión de alquileres desarrollado con Java y Spring Boot. Incluye autenticación y autorización con Spring Security, administración de propiedades, reservas, persistencia con MySQL y vistas dinámicas con Thymeleaf.
-</p>
-      <p class="project-note">2ª versión — reescrita en Java / Spring Boot a partir de una primera versión hecha en PHP.</p>
-      <div class="project-tags">
-        <span>Java</span><span>Spring Boot</span><span>Thymeleaf</span><span>Spring Security</span>
-      </div>
-      <a href="https://github.com/HumbertoJordan/alquileres" target="_blank" rel="noopener" class="project-link">Ver repositorio →</a>
-    </article>
 
-    <div class="project-grid-secondary">
-      <article class="project-card project-card-secondary">
-        <span class="badge badge-construction">En aprendizaje</span>
-        <h3 class="project-title">Gestor de tareas</h3>
-        <p class="project-desc">Aplicación de consola para crear, listar y completar tareas. Primer proyecto explorando Python desde la base.</p>
-        <div class="project-tags"><span>Python</span></div>
-      </article>
+<!-- =============================================================
+     PROYECTO DESTACADO
+============================================================= -->
 
-      <article class="project-card project-card-secondary">
-        <span class="badge badge-construction">En aprendizaje</span>
-        <h3 class="project-title">API de gastos</h3>
-        <p class="project-desc">API REST para registrar y consultar gastos personales. Endpoints CRUD, integración con SQLAlchemy y documentación interactiva con Swagger UI.</p>
-        <div class="project-tags"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span></div>
-      </article>
+<section
+        class="section reveal"
+        id="proyectos">
+
+    <div class="container">
+
+
+        <div class="section-header">
+
+            <div class="section-label">
+                03 / PROYECTOS
+            </div>
+
+            <h2 class="section-title">
+                Lo que estoy construyendo.
+            </h2>
+
+        </div>
+
+
+
+        <div class="featured-project">
+
+
+            <div>
+
+                <div class="project-number">
+                    PROYECTO DESTACADO · 01
+                </div>
+
+
+                <h3 class="project-title">
+                    Interview Coach IA
+                </h3>
+
+
+                <p class="project-description">
+
+                    Plataforma orientada a la preparación
+                    de entrevistas técnicas. El sistema
+                    permite gestionar usuarios, entrevistas
+                    y documentos, con una arquitectura Backend
+                    preparada para incorporar análisis mediante
+                    inteligencia artificial.
+
+                </p>
+
+
+                <div class="project-features">
+
+                    <div class="project-feature">
+                        Autenticación y seguridad
+                    </div>
+
+                    <div class="project-feature">
+                        APIs REST
+                    </div>
+
+                    <div class="project-feature">
+                        Arquitectura por capas
+                    </div>
+
+                    <div class="project-feature">
+                        DTOs y validaciones
+                    </div>
+
+                    <div class="project-feature">
+                        Manejo centralizado de excepciones
+                    </div>
+
+                    <div class="project-feature">
+                        Persistencia con JPA / Hibernate
+                    </div>
+
+                </div>
+
+
+                <div class="project-tags">
+
+                    <span class="project-tag">
+                        Java
+                    </span>
+
+                    <span class="project-tag">
+                        Spring Boot
+                    </span>
+
+                    <span class="project-tag">
+                        Spring Security
+                    </span>
+
+                    <span class="project-tag">
+                        JWT
+                    </span>
+
+                    <span class="project-tag">
+                        JPA
+                    </span>
+
+                    <span class="project-tag">
+                        Hibernate
+                    </span>
+
+                    <span class="project-tag">
+                        MySQL
+                    </span>
+
+                    <span class="project-tag">
+                        Maven
+                    </span>
+
+                </div>
+
+
+                <div class="project-actions">
+
+                    <a
+                            href="https://github.com/HumbertoJordan"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="button button-primary">
+
+                        Ver en GitHub →
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="project-visual">
+
+
+                <div class="api-card">
+
+                    <div class="api-header">
+
+                        <span class="api-method">
+                            GET
+                        </span>
+
+                        <span class="api-status">
+                            ● 200 OK
+                        </span>
+
+                    </div>
+
+
+                    <div class="api-url">
+                        /api/users/{id}/interviews
+                    </div>
+
+
+                    <div class="api-row">
+
+                        <span class="api-key">
+                            authentication
+                        </span>
+
+                        <span class="api-value">
+                            JWT
+                        </span>
+
+                    </div>
+
+
+                    <div class="api-row">
+
+                        <span class="api-key">
+                            controller
+                        </span>
+
+                        <span class="api-value">
+                            InterviewController
+                        </span>
+
+                    </div>
+
+
+                    <div class="api-row">
+
+                        <span class="api-key">
+                            service
+                        </span>
+
+                        <span class="api-value">
+                            InterviewService
+                        </span>
+
+                    </div>
+
+
+                    <div class="api-row">
+
+                        <span class="api-key">
+                            repository
+                        </span>
+
+                        <span class="api-value">
+                            JPA
+                        </span>
+
+                    </div>
+
+
+                    <div class="api-row">
+
+                        <span class="api-key">
+                            database
+                        </span>
+
+                        <span class="api-value">
+                            MySQL
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
-  </div>
+
 </section>
 
-<footer class="contact reveal" id="contacto">
-  <div class="section-inner">
-    <p class="section-eyebrow">// contacto</p>
-    <h2 class="section-title">¿Trabajamos juntos?</h2>
-    <p class="contact-text">
-Disponible para oportunidades como Desarrollador Backend Junior, Desarrollador Java o Desarrollador de Software. Si te interesa mi perfil o querés conversar sobre un proyecto, podés contactarme por correo, teléfono o LinkedIn.
-</p>
-    <div class="contact-links">
-      <a href="https://github.com/HumbertoJordan" target="_blank" rel="noopener" class="btn btn-primary">GitHub</a>
-      <a href="https://www.linkedin.com/in/humberto-jordan-4b2371296/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+
+
+<!-- =============================================================
+     OTROS PROYECTOS
+============================================================= -->
+
+<section class="section reveal">
+
+    <div class="container">
+
+
+        <div class="projects-grid">
+
+
+            <article class="project-small">
+
+                <div class="small-top">
+
+                    <span class="small-icon">
+                        02
+                    </span>
+
+                    <span class="small-type">
+                        WEB / REST
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Sistema de Alquileres
+                </h3>
+
+
+                <p>
+
+                    Sistema de gestión de alquileres de
+                    propiedades con reservas, clientes,
+                    usuarios y administración.
+
+                </p>
+
+
+                <div class="small-tags">
+
+                    <span class="small-tag">
+                        Java
+                    </span>
+
+                    <span class="small-tag">
+                        Spring Boot
+                    </span>
+
+                    <span class="small-tag">
+                        Thymeleaf
+                    </span>
+
+                    <span class="small-tag">
+                        MySQL
+                    </span>
+
+                </div>
+
+
+                <a
+                        href="https://github.com/HumbertoJordan/alquileres"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="small-link">
+
+                    Ver proyecto →
+
+                </a>
+
+            </article>
+
+
+
+            <article class="project-small">
+
+                <div class="small-top">
+
+                    <span class="small-icon">
+                        03
+                    </span>
+
+                    <span class="small-type">
+                        GESTIÓN
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Panadería Digital
+                </h3>
+
+
+                <p>
+
+                    Sistema orientado a la digitalización
+                    y gestión de una panadería, pensado
+                    para resolver necesidades concretas
+                    de un negocio real.
+
+                </p>
+
+
+                <div class="small-tags">
+
+                    <span class="small-tag">
+                        Java
+                    </span>
+
+                    <span class="small-tag">
+                        Web
+                    </span>
+
+                    <span class="small-tag">
+                        SQL
+                    </span>
+
+                </div>
+
+
+                <a
+                        href="https://github.com/HumbertoJordan"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="small-link">
+
+                    Ver en GitHub →
+
+                </a>
+
+            </article>
+
+
+
+            <article class="project-small">
+
+                <div class="small-top">
+
+                    <span class="small-icon">
+                        04
+                    </span>
+
+                    <span class="small-type">
+                        API
+                    </span>
+
+                </div>
+
+
+                <h3>
+                    Reparaciones
+                </h3>
+
+
+                <p>
+
+                    Sistema para administrar reparaciones,
+                    clientes y procesos técnicos mediante
+                    una arquitectura Backend.
+
+                </p>
+
+
+                <div class="small-tags">
+
+                    <span class="small-tag">
+                        Java
+                    </span>
+
+                    <span class="small-tag">
+                        Spring Boot
+                    </span>
+
+                    <span class="small-tag">
+                        REST
+                    </span>
+
+                    <span class="small-tag">
+                        MySQL
+                    </span>
+
+                </div>
+
+
+                <a
+                        href="https://github.com/HumbertoJordan"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="small-link">
+
+                    Ver en GitHub →
+
+                </a>
+
+            </article>
+
+
+        </div>
+
     </div>
-    <p class="footer-meta">
-      📧 jordanhmza@gmail.com · 📱 +54 261 575-4579
-    </p>
-  </div>
+
+</section>
+
+
+
+<!-- =============================================================
+     EXPERIENCIA
+============================================================= -->
+
+<section
+        class="section reveal"
+        id="experiencia">
+
+    <div class="container">
+
+
+        <div class="section-header">
+
+            <div class="section-label">
+                04 / EXPERIENCIA
+            </div>
+
+            <h2 class="section-title">
+                Una visión que va más allá del código.
+            </h2>
+
+        </div>
+
+
+        <div class="experience">
+
+
+            <div class="experience-intro">
+
+                <p>
+
+                    Mi experiencia profesional comenzó
+                    mucho antes del desarrollo de software.
+
+                </p>
+
+                <br>
+
+                <p>
+
+                    Trabajar con infraestructura, redes,
+                    mantenimiento y soporte técnico me
+                    enseñó a analizar problemas desde
+                    diferentes perspectivas y a pensar
+                    en sistemas completos.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="timeline">
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-date">
+                        ACTUALIDAD
+                    </div>
+
+                    <h3 class="timeline-title">
+                        Desarrollo de Software
+                    </h3>
+
+                    <p class="timeline-text">
+
+                        Desarrollo de aplicaciones Backend,
+                        APIs REST y sistemas de gestión.
+                        Principalmente Java, Spring Boot,
+                        JPA/Hibernate y MySQL.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-date">
+                        EXPERIENCIA PREVIA
+                    </div>
+
+                    <h3 class="timeline-title">
+                        Infraestructura y Soporte Técnico
+                    </h3>
+
+                    <p class="timeline-text">
+
+                        Instalación y mantenimiento de
+                        infraestructura informática,
+                        redes, sistemas, equipos y soporte
+                        técnico.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-date">
+                        EXPERIENCIA PROFESIONAL
+                    </div>
+
+                    <h3 class="timeline-title">
+                        Tecnología aplicada a problemas reales
+                    </h3>
+
+                    <p class="timeline-text">
+
+                        Experiencia trabajando directamente
+                        con usuarios y organizaciones,
+                        identificando necesidades y
+                        buscando soluciones tecnológicas
+                        prácticas.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =============================================================
+     CONTACTO
+============================================================= -->
+
+<section
+        class="section contact-section reveal"
+        id="contacto">
+
+    <div class="container">
+
+
+        <div class="contact-box">
+
+
+            <div class="section-label">
+                05 / CONTACTO
+            </div>
+
+
+            <h2 class="section-title">
+                ¿Hablamos?
+            </h2>
+
+
+            <p>
+
+                Estoy buscando oportunidades como
+                desarrollador Backend, tanto remotas
+                como presenciales.
+
+                Si estás buscando alguien con experiencia
+                en desarrollo y una visión práctica de
+                infraestructura y sistemas, podemos
+                conversar.
+
+            </p>
+
+
+            <div class="contact-actions">
+
+
+                <a
+                        href="mailto:jordanhmza@gmail.com"
+                        class="button button-primary">
+
+                    Enviarme un email
+
+                </a>
+
+
+                <a
+                        href="https://www.linkedin.com/in/humberto-jordan-4b2371296/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="button button-secondary">
+
+                    LinkedIn
+
+                </a>
+
+
+                <a
+                        href="https://github.com/HumbertoJordan"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="button button-secondary">
+
+                    GitHub
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =============================================================
+     FOOTER
+============================================================= -->
+
+<footer>
+
+    <div class="container footer-container">
+
+        <span>
+            © 2026 Humberto Jordán
+        </span>
+
+
+        <div class="footer-links">
+
+            <a
+                    href="https://github.com/HumbertoJordan"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                GitHub
+
+            </a>
+
+
+            <a
+                    href="https://www.linkedin.com/in/humberto-jordan-4b2371296/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                LinkedIn
+
+            </a>
+
+
+            <a href="mailto:jordanhmza@gmail.com">
+
+                Email
+
+            </a>
+
+        </div>
+
+    </div>
+
 </footer>
 
+
+
+<!-- =============================================================
+     JAVASCRIPT
+============================================================= -->
+
 <script>
-  // Reduced motion check
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Blueprint draw-in animation
-  if (!reduceMotion) {
-    var lines = document.querySelectorAll('.bp-line');
-    lines.forEach(function(el, i){
-      try {
-        var len = el.getTotalLength();
-        el.style.strokeDasharray = len;
-        el.style.strokeDashoffset = len;
-        el.style.transition = 'stroke-dashoffset 1s ease ' + (i * 0.18) + 's';
-        requestAnimationFrame(function(){
-          requestAnimationFrame(function(){
-            el.style.strokeDashoffset = 0;
-          });
-        });
-      } catch(e) {}
-    });
-  }
+    class Portfolio {
 
-  // Scroll reveal
-  var revealEls = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    var observer = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in-view');
-          observer.unobserve(entry.target);
+        constructor() {
+
+            this.body =
+                document.body;
+
+            this.themeButton =
+                document.getElementById(
+                    "themeButton"
+                );
+
+            this.initTheme();
+
+            this.bindThemeButton();
+
+            this.initScrollReveal();
+
         }
-      });
-    }, { threshold: 0.15 });
-    revealEls.forEach(function(el){ observer.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add('in-view'); });
-  }
+
+
+        /* =====================================================
+           THEME
+        ===================================================== */
+
+        initTheme() {
+
+            const savedTheme =
+                localStorage.getItem(
+                    "portfolio-theme"
+                );
+
+
+            if (savedTheme === "light") {
+
+                this.enableLightMode();
+
+            } else {
+
+                this.enableDarkMode();
+
+            }
+
+        }
+
+
+        bindThemeButton() {
+
+            this.themeButton.addEventListener(
+                "click",
+                () => {
+
+                    if (
+                        this.body.classList.contains(
+                            "light"
+                        )
+                    ) {
+
+                        this.enableDarkMode();
+
+                    } else {
+
+                        this.enableLightMode();
+
+                    }
+
+                }
+            );
+
+        }
+
+
+        enableLightMode() {
+
+            this.body.classList.add(
+                "light"
+            );
+
+            this.themeButton.textContent =
+                "🌙";
+
+            this.themeButton.setAttribute(
+                "aria-label",
+                "Activar modo nocturno"
+            );
+
+            localStorage.setItem(
+                "portfolio-theme",
+                "light"
+            );
+
+        }
+
+
+        enableDarkMode() {
+
+            this.body.classList.remove(
+                "light"
+            );
+
+            this.themeButton.textContent =
+                "☀️";
+
+            this.themeButton.setAttribute(
+                "aria-label",
+                "Activar modo diurno"
+            );
+
+            localStorage.setItem(
+                "portfolio-theme",
+                "dark"
+            );
+
+        }
+
+
+        /* =====================================================
+           SCROLL REVEAL
+        ===================================================== */
+
+        initScrollReveal() {
+
+            const elements =
+                document.querySelectorAll(
+                    ".reveal"
+                );
+
+
+            if (
+                !("IntersectionObserver" in window)
+            ) {
+
+                elements.forEach(
+                    element => {
+
+                        element.classList.add(
+                            "visible"
+                        );
+
+                    }
+                );
+
+                return;
+
+            }
+
+
+            const observer =
+                new IntersectionObserver(
+                    entries => {
+
+                        entries.forEach(
+                            entry => {
+
+                                if (
+                                    entry.isIntersecting
+                                ) {
+
+                                    entry.target.classList.add(
+                                        "visible"
+                                    );
+
+                                    observer.unobserve(
+                                        entry.target
+                                    );
+
+                                }
+
+                            }
+                        );
+
+                    },
+                    {
+                        threshold: 0.12
+                    }
+                );
+
+
+            elements.forEach(
+                element => {
+
+                    observer.observe(
+                        element
+                    );
+
+                }
+            );
+
+        }
+
+    }
+
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        () => {
+
+            new Portfolio();
+
+        }
+    );
+
 </script>
+
 
 </body>
 </html>

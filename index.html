@@ -11,8 +11,14 @@
     <meta name="author" content="Humberto Jordán">
 
     <meta name="theme-color" content="#0b0f14">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:title" content="Humberto Jordán | Backend Java Developer">
+    <meta property="og:description" content="Desarrollador de software enfocado en Backend Java, Spring Boot, APIs REST y bases de datos.">
+    <meta property="og:url" content="https://humbertojordan.github.io/">
 
-    <title>Humberto Jordán | Backend Developer</title>
+    <title>Humberto Jordán | Backend Java Developer</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -232,6 +238,38 @@
 
         .nav-links a:hover {
             color: var(--text);
+        }
+
+
+        .nav-links a:focus-visible,
+        .menu-button:focus-visible,
+        .theme-button:focus-visible,
+        .button:focus-visible,
+        .small-link:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 4px;
+        }
+
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+
+        .menu-button {
+            display: none;
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg-card);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 1.15rem;
         }
 
 
@@ -1585,6 +1623,17 @@
         }
 
 
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+        }
+
+
         /* =========================================================
            RESPONSIVE
         ========================================================= */
@@ -1665,9 +1714,46 @@
             }
 
 
-            .nav-links {
+            .nav-actions {
+                gap: 8px;
+            }
 
+
+            .menu-button {
+                display: flex;
+            }
+
+
+            .nav-links {
                 display: none;
+                position: absolute;
+                top: 64px;
+                left: 14px;
+                right: 14px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 8px;
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                background: var(--bg-card);
+                box-shadow: var(--shadow);
+            }
+
+
+            .nav-links.is-open {
+                display: flex;
+            }
+
+
+            .nav-links a {
+                padding: 12px 14px;
+                border-radius: 8px;
+            }
+
+
+            .nav-links a:hover {
+                background: var(--bg-card-hover);
             }
 
 
@@ -1800,7 +1886,7 @@
         </a>
 
 
-        <div class="nav-links">
+        <div class="nav-links" id="primaryNavigation">
 
             <a href="#sobre-mi">
                 Sobre mí
@@ -1825,15 +1911,26 @@
         </div>
 
 
-        <button
+        <div class="nav-actions">
+            <button
+                    class="menu-button"
+                    id="menuButton"
+                    type="button"
+                    aria-label="Abrir menú de navegación"
+                    aria-controls="primaryNavigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <button
                 class="theme-button"
                 id="themeButton"
                 aria-label="Cambiar tema"
                 title="Cambiar tema">
 
-            🌙
-
-        </button>
+                🌙
+            </button>
+        </div>
 
     </div>
 
@@ -1882,9 +1979,9 @@
             <p class="hero-description">
 
                 Desarrollo aplicaciones y APIs REST con
-                Java y Spring Boot, combinando cinco años
-                de experiencia programando con una sólida
-                experiencia previa en infraestructura,
+                Java y Spring Boot. Combino formación en
+                desarrollo de software y proyectos prácticos
+                con una trayectoria técnica en infraestructura,
                 redes y soporte tecnológico.
 
             </p>
@@ -2089,10 +2186,11 @@
 
                 <p>
 
-                    Soy <strong>desarrollador de software</strong>
-                    con cinco años de experiencia programando,
-                    enfocado principalmente en el desarrollo
-                    Backend con Java y Spring Boot.
+                    Soy <strong>desarrollador de software</strong>,
+                    enfocado principalmente en Backend con
+                    Java y Spring Boot. Trabajo en proyectos
+                    prácticos donde aplico diseño de APIs,
+                    persistencia y buenas prácticas de desarrollo.
 
                 </p>
 
@@ -2151,11 +2249,11 @@
                 <div class="fact">
 
                     <span class="fact-label">
-                        EXPERIENCIA PROGRAMANDO
+                        TRAYECTORIA TÉCNICA
                     </span>
 
                     <span class="fact-value">
-                        5 años
+                        Infraestructura · Redes · Soporte
                     </span>
 
                 </div>
@@ -2346,7 +2444,7 @@
             <span class="technology">Postman</span>
 
             <span class="technology">
-                Python · aprendiendo
+                Python · en formación
             </span>
 
         </div>
@@ -2478,7 +2576,7 @@
                 <div class="project-actions">
 
                     <a
-                            href="https://github.com/HumbertoJordan"
+                            href="https://github.com/HumbertoJordan/interview-coach-ia"
                             target="_blank"
                             rel="noopener noreferrer"
                             class="button button-primary">
@@ -2655,7 +2753,7 @@
 
 
                 <a
-                        href="https://github.com/HumbertoJordan/alquileres"
+                        href="https://github.com/HumbertoJordan"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="small-link">
@@ -2960,7 +3058,7 @@
 
             <p>
 
-                Estoy buscando oportunidades como
+                Estoy abierto a oportunidades como
                 desarrollador Backend, tanto remotas
                 como presenciales.
 
@@ -3078,14 +3176,17 @@
                 document.body;
 
             this.themeButton =
-                document.getElementById(
-                    "themeButton"
-                );
+                document.getElementById("themeButton");
+
+            this.menuButton =
+                document.getElementById("menuButton");
+
+            this.navigation =
+                document.getElementById("primaryNavigation");
 
             this.initTheme();
-
             this.bindThemeButton();
-
+            this.bindMobileNavigation();
             this.initScrollReveal();
 
         }
@@ -3097,10 +3198,12 @@
 
         initTheme() {
 
-            const savedTheme =
-                localStorage.getItem(
-                    "portfolio-theme"
-                );
+            let savedTheme = null;
+            try {
+                savedTheme = localStorage.getItem("portfolio-theme");
+            } catch (error) {
+                savedTheme = null;
+            }
 
 
             if (savedTheme === "light") {
@@ -3156,10 +3259,7 @@
                 "Activar modo nocturno"
             );
 
-            localStorage.setItem(
-                "portfolio-theme",
-                "light"
-            );
+            this.saveTheme("light");
 
         }
 
@@ -3178,11 +3278,53 @@
                 "Activar modo diurno"
             );
 
-            localStorage.setItem(
-                "portfolio-theme",
-                "dark"
-            );
+            this.saveTheme("dark");
 
+        }
+
+
+        saveTheme(theme) {
+            try {
+                localStorage.setItem("portfolio-theme", theme);
+            } catch (error) {
+                // El tema sigue funcionando aunque el navegador bloquee el almacenamiento.
+            }
+        }
+
+
+        bindMobileNavigation() {
+            if (!this.menuButton || !this.navigation) return;
+
+            this.menuButton.addEventListener("click", () => {
+                const isOpen = this.navigation.classList.toggle("is-open");
+                this.menuButton.setAttribute("aria-expanded", String(isOpen));
+                this.menuButton.setAttribute(
+                    "aria-label",
+                    isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+                );
+                this.menuButton.textContent = isOpen ? "✕" : "☰";
+            });
+
+            this.navigation.querySelectorAll("a").forEach(link => {
+                link.addEventListener("click", () => this.closeMobileNavigation());
+            });
+
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape") this.closeMobileNavigation();
+            });
+
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 650) this.closeMobileNavigation();
+            });
+        }
+
+
+        closeMobileNavigation() {
+            if (!this.menuButton || !this.navigation) return;
+            this.navigation.classList.remove("is-open");
+            this.menuButton.setAttribute("aria-expanded", "false");
+            this.menuButton.setAttribute("aria-label", "Abrir menú de navegación");
+            this.menuButton.textContent = "☰";
         }
 
 
